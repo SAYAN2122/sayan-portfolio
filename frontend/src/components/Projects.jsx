@@ -35,8 +35,10 @@ const BADGE_COLORS = {
   Express: '#ffffff',
   MongoDB: '#4db33d',
   'Gemini AI': '#4285f4',
+  'AI/Gemini API': '#4285f4',
   Vercel: '#ffffff',
   Tailwind: '#38bdf8',
+  'Tailwind CSS': '#38bdf8',
   JavaScript: '#f7df1e',
   Python: '#3776ab',
   TypeScript: '#3178c6',
@@ -79,7 +81,7 @@ function ProjectCard({ project, index, isInView }) {
 
         {/* Tech badges */}
         <div className={styles.techStack}>
-          {(project.techStack || []).map((tech) => (
+          {(project.techStack || project.technologies || []).map((tech) => (
             <span
               key={tech}
               className={styles.techBadge}
@@ -128,8 +130,9 @@ export default function Projects() {
     const fetchProjects = async () => {
       try {
         const { data } = await axios.get(`${API_URL}/api/projects`, { timeout: 4000 })
-        if (Array.isArray(data) && data.length > 0) {
-          setProjects(data)
+        const projectsList = Array.isArray(data) ? data : data?.data
+        if (Array.isArray(projectsList) && projectsList.length > 0) {
+          setProjects(projectsList)
         }
       } catch {
         // Silently keep high-quality fallback projects

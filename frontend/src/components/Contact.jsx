@@ -69,13 +69,21 @@ export default function Contact() {
     }
 
     // 2. Save to backend MongoDB
+    let savedToDb = false
     try {
-      await axios.post(`${API_URL}/api/contact`, form, { timeout: 5000 })
+      const res = await axios.post(`${API_URL}/api/contact`, form, { timeout: 5000 })
+      savedToDb = Boolean(res?.data?.success)
     } catch (err) {
       console.warn('Backend contact save failed:', err)
     }
 
     setSending(false)
+
+    if (!emailSent && !savedToDb) {
+      showToast('error', 'Could not send message right now. Please try emailing directly.')
+      return
+    }
+
     setForm(initialForm)
     showToast(
       'success',
